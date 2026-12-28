@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the finite certificate or Lean proof."
+type: software
+title: "A Lean certificate for a finite range of Erdős problem 287"
+authors:
+  - family-names: "Zakiev"
+    given-names: "Vasil"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/wargoblin/erdos-287-lean"
+abstract: "A 15584-row certificate proves the gap conjecture through a specific 5866-digit bound on the largest denominator. The unrestricted problem remains open."

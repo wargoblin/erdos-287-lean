@@ -1,0 +1,56 @@
+# A Lean certificate for a finite range of Erdős problem 287
+
+**Vasil Zakiev · Version 1.0.0 · 28 December 2026**
+
+[Preprint (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
+
+Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If
+
+$$
+n_k\le B=\left\lfloor\frac{16\cdot6825331289369^{457}}{3}\right\rfloor,
+$$
+
+then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{19486}$. The bound $B$ has 5,866 decimal digits.
+
+The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write out the sum, the bound and the maximum gap. They cover every largest denominator up to the stated limits. The unrestricted problem remains open.
+
+[Read the argument](EXPOSITION.md) · [Check the proof and data](VERIFICATION.md) · [Inspect the first block](Lean/WindowBlock00000.lean)
+
+## Reproduce the theorem
+
+Install [elan](https://github.com/leanprover/elan) and Git. From the project root, run
+
+```sh
+export LEAN_NUM_THREADS=4
+lake exe cache get Mathlib.Algebra.BigOperators.Intervals \
+  Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Basic \
+  Mathlib.Data.Nat.Prime.Basic Mathlib.NumberTheory.LucasPrimality \
+  Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum \
+  Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
+lake build
+lake env lean Lean/Erdos287.lean
+```
+
+[Lean 4.33.1](lean-toolchain) and [mathlib](lake-manifest.json) are pinned. The cache command downloads dependencies. The local certificate still has to be checked. For both headline theorems the expected axiom list is `[propext, Classical.choice, Quot.sound]`.
+
+## How the proof fits together
+
+1. [LocalGap](Lean/LocalGap.lean) handles $n_k\le738$ and proves that a single pair $2q^r,2q^r+1$ rules out an interval of possible maxima when $q>137$ and $2q^r+1$ are prime.
+2. [RowPrimality](Lean/RowPrimality.lean) proves the primality tests used by the certificate. [JoinWindows](Lean/JoinWindows.lean) checks that the intervals leave no gap.
+3. [974 blocks](Lean) contain 15,584 witnesses. [Through19486](Lean/Through19486.lean) joins them to the small cases and proves the comparison with the power of two.
+
+The two [data tables](data) suffice to regenerate the blocks. An independent Python arithmetic check uses a different small-case argument and Pocklington's criterion. Neither Python nor a primality oracle is part of the Lean proof.
+
+## Sources and scope
+
+The question comes from P. Erdős and R. L. Graham, *Old and New Problems and Results in Combinatorial Number Theory* (1980), p. 33. See also [T. F. Bloom, Erdős Problem #287](https://www.erdosproblems.com/287) and the [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/072572e53e08a232a06d93b08999e79c6414cb0e/FormalConjectures/ErdosProblems/287.lean).
+
+The prime-power construction, the threshold 137 and the use of overlapping intervals are adapted from [Wankang Chen, §10](https://github.com/Usernames686/erdos-287-asymptotic-preprint/blob/46a0a033aaa06c6cfdde90d54b02e5c3a2d116e2/effective_main/erdos287_effective_main.tex#L3024-L3079). We use a slightly shorter interval for each pair. The contribution of this package is a separately generated certificate, joined from the small cases through $B$, with a Lean proof.
+
+Related finite work includes [Woett's good-prime chains](https://www.erdosproblems.com/forum/thread/287#post-6278), [DCYYSOFT's R78](https://github.com/DCYYSOFT/sparse-egyptian-fractions/blob/2b55603e0c9db1ae0030165e6b5667b07b49442e/erdos-287/R78/Erdos287/R78.lean#L146-L202), [sloan111's arithmetic certificate](https://github.com/lefttosolve2/open-math-agents/pull/333331) and [mmayasaurus's Lean window W1181](https://github.com/mmayasaurus/erdos-287-lean/blob/886342afdce863a87ff036d50fd486afb1b1985d/experiments/W1181.lean). The last of these has a 3,471-digit endpoint at the linked revision. None of these proofs is imported. No priority claim is intended.
+
+## AI use and licence
+
+OpenAI Codex developed the mathematical arguments, generated witnesses and formal proofs, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
+
+The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The preprint (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).

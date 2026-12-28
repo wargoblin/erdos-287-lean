@@ -1,0 +1,11 @@
+Erdős problem 287 for a bounded largest denominator
+
+The statement and definition of the maximum gap in Lean/LocalGap.lean
+and Lean/Erdos287.lean adapt the formulation in Formal Conjectures,
+Copyright 2026 The Formal Conjectures Authors.
+https://github.com/google-deepmind/formal-conjectures/blob/072572e53e08a232a06d93b08999e79c6414cb0e/FormalConjectures/ErdosProblems/287.lean
+
+Changes include stand-alone definitions, an explicit upper bound on the
+last denominator, and proofs for that bounded statement. This package
+does not import the Formal Conjectures project. The upstream authors
+have not been asked to endorse this work.

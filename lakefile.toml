@@ -13,7 +13,7 @@ srcDir = "Lean"
 # Explicit module names preserve the checked source files and their imports.
 globs = [
   "Erdos287", "JoinWindows", "LocalGap", "RowPrimality",
-  "Through21274", "WindowBlock00000", "WindowBlock00016", "WindowBlock00032",
+  "Through21295", "WindowBlock00000", "WindowBlock00016", "WindowBlock00032",
   "WindowBlock00048", "WindowBlock00064", "WindowBlock00080", "WindowBlock00096",
   "WindowBlock00112", "WindowBlock00128", "WindowBlock00144", "WindowBlock00160",
   "WindowBlock00176", "WindowBlock00192", "WindowBlock00208", "WindowBlock00224",
@@ -279,4 +279,5 @@ globs = [
   "WindowBlock16784", "WindowBlock16800", "WindowBlock16816", "WindowBlock16832",
   "WindowBlock16848", "WindowBlock16864", "WindowBlock16880", "WindowBlock16896",
   "WindowBlock16912", "WindowBlock16928",
+  "WindowBlock16944",
 ]

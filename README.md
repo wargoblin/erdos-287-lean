@@ -1,16 +1,16 @@
 # A Lean certificate for a finite range of Erdős problem 287
 
-**Vasil Zakiev · Version 1.2.0 · 29 December 2026**
+**Vasil Zakiev · Version 1.3.0 · 29 December 2026**
 
 [Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
 Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If
 
 $$
-n_k\le B=\left\lfloor\frac{16\cdot705312546803^{541}}{3}\right\rfloor,
+n_k\le B=\left\lfloor\frac{16\cdot780756973751^{541}}{3}\right\rfloor,
 $$
 
-then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{21295}$. The bound $B$ has 6,411 decimal digits.
+then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{21375}$. The bound $B$ has 6,435 decimal digits.
 
 The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write out the sum, the bound and the maximum gap. They cover every largest denominator up to the stated limits. The unrestricted problem remains open.
 
@@ -22,9 +22,10 @@ The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write
 | --- | ---: | ---: | ---: |
 | [v1.0.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.0.0) | 15,584 | $2^{19486}$ | 5,866 |
 | [v1.1.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.1.0) | 16,590 | $2^{20816}$ | 6,267 |
-| [v1.2.0](Lean/Erdos287.lean) | 16,953 | $2^{21295}$ | 6,411 |
+| [v1.2.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.2.0) | 16,953 | $2^{21295}$ | 6,411 |
+| [v1.3.0](Lean/Erdos287.lean) | 17,013 | $2^{21375}$ | 6,435 |
 
-The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. This version appends 363 witnesses to the second data table in v1.1.0. All 1,036 previously complete block sources are unchanged. The digit count describes a single endpoint. Some 6,411-digit integers exceed it.
+The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. This version appends 60 witnesses to the second data table in v1.2.0. The simpler power-of-two cutoff increases by a factor of $2^{80}$. All 1,059 previously complete block sources are unchanged. The digit count describes a single endpoint. Some 6,435-digit integers exceed it.
 
 ## What remains to be proved
 
@@ -57,7 +58,7 @@ lake env lean Lean/Erdos287.lean
 
 1. [LocalGap](Lean/LocalGap.lean) handles $n_k\le738$ and proves that a single pair $2q^r,2q^r+1$ rules out an interval of possible maxima when $q>137$ and $2q^r+1$ are prime.
 2. [RowPrimality](Lean/RowPrimality.lean) proves the primality tests used by the certificate. [JoinWindows](Lean/JoinWindows.lean) checks that the intervals leave no gap.
-3. [1,060 blocks](Lean) contain 16,953 witnesses. [Through21295](Lean/Through21295.lean) joins them to the small cases and proves the comparison with the power of two.
+3. [1,064 blocks](Lean) contain 17,013 witnesses. [Through21375](Lean/Through21375.lean) joins them to the small cases and proves the comparison with the power of two.
 
 The [clean build workflow](.github/workflows/certificate.yml) distributes the blocks over 16 Linux jobs and checks the joined theorem in a final job.
 

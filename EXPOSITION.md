@@ -1,6 +1,6 @@
 # Two consecutive denominators that cannot occur
 
-**Erdős problem 287 · A finite result.** The argument below proves that any counterexample has largest denominator greater than $2^{21295}$. The unrestricted problem remains open. See the [certificate note](finite.pdf).
+**Erdős problem 287 · A finite result.** The argument below proves that any counterexample has largest denominator greater than $2^{21375}$. The unrestricted problem remains open. See the [certificate note](finite.pdf).
 
 Let $a$ and $M$ be the smallest and largest members of a finite set of distinct integers greater than one whose reciprocals sum to one. The aim is to find two consecutive integers in $[a,M]$ which must both be absent. Since the endpoints are present, this forces a gap of at least three. If the argument excludes an endpoint, that value of $M$ is impossible.
 
@@ -54,12 +54,12 @@ For instance, in the last row $738<3\cdot277$ and $738<6\cdot139$. The weight su
 
 ## 4. Checking the long chain
 
-Start with $A=738$. For each of the 16,953 entries $(q,r)$, check the two primality claims and $2q^r\le A$. Part 2 covers every new integer from $A+1$ through $\lfloor16q^r/3\rfloor$. Replace $A$ by this endpoint and continue.
+Start with $A=738$. For each of the 17,013 entries $(q,r)$, check the two primality claims and $2q^r\le A$. Part 2 covers every new integer from $A+1$ through $\lfloor16q^r/3\rfloor$. Replace $A$ by this endpoint and continue.
 
-The first row has $q=281$, $r=1$, so its interval is $[563,1498]$. The last row has $q=705312546803$ and $r=541$. The [formal proof](Lean/Erdos287.lean) checks every join and concludes
+The first row has $q=281$, $r=1$, so its interval is $[563,1498]$. The last row has $q=780756973751$ and $r=541$. The [formal proof](Lean/Erdos287.lean) checks every join and concludes
 
 $$
-A=\left\lfloor16\cdot705312546803^{541}/3\right\rfloor>2^{21295}.
+A=\left\lfloor16\cdot780756973751^{541}/3\right\rfloor>2^{21375}.
 $$
 
 No estimate for the frequency of such prime pairs is needed. The construction gives no guarantee that the chain can be continued indefinitely.

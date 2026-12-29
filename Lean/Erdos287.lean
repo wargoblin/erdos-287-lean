@@ -1,4 +1,4 @@
-import Through19486
+import Through20816
 
 /-!
 # Erdős problem 287 for a bounded maximum
@@ -15,7 +15,7 @@ theorem finite287Exact :
     ∀ (k : ℕ) (hk : 2 ≤ k) (s : Fin k → ℕ),
       StrictMono s → 1 < s ⟨0, by omega⟩ →
       ∑ i : Fin k, 1 / (s i : ℝ) = 1 →
-      s ⟨k-1, by omega⟩ ≤ 16 * 6825331289369 ^ 457 / 3 →
+      s ⟨k-1, by omega⟩ ≤ 16 * 381392405183 ^ 541 / 3 →
       3 ≤ Finset.univ.sup (fun i : Fin (k-1) =>
           s ⟨i.val + 1, by omega⟩ - s ⟨i.val, by omega⟩) := by
   exact certified
@@ -25,7 +25,7 @@ theorem finite287 :
     ∀ (k : ℕ) (hk : 2 ≤ k) (s : Fin k → ℕ),
       StrictMono s → 1 < s ⟨0, by omega⟩ →
       ∑ i : Fin k, 1 / (s i : ℝ) = 1 →
-      s ⟨k-1, by omega⟩ ≤ 2 ^ 19486 →
+      s ⟨k-1, by omega⟩ ≤ 2 ^ 20816 →
       3 ≤ Finset.univ.sup (fun i : Fin (k-1) =>
           s ⟨i.val + 1, by omega⟩ - s ⟨i.val, by omega⟩) := by
   exact throughPower

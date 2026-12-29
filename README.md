@@ -1,27 +1,46 @@
 # A Lean certificate for a finite range of Erdős problem 287
 
-**Vasil Zakiev · Version 1.0.0 · 28 December 2026**
+**Vasil Zakiev · Version 1.1.0 · 29 December 2026**
 
-[Preprint (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
+[Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
 Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If
 
 $$
-n_k\le B=\left\lfloor\frac{16\cdot6825331289369^{457}}{3}\right\rfloor,
+n_k\le B=\left\lfloor\frac{16\cdot381392405183^{541}}{3}\right\rfloor,
 $$
 
-then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{19486}$. The bound $B$ has 5,866 decimal digits.
+then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{20816}$. The bound $B$ has 6,267 decimal digits.
 
 The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write out the sum, the bound and the maximum gap. They cover every largest denominator up to the stated limits. The unrestricted problem remains open.
 
 [Read the argument](EXPOSITION.md) · [Check the proof and data](VERIFICATION.md) · [Inspect the first block](Lean/WindowBlock00000.lean)
+
+## Progress
+
+| Version | Witnesses | Power-of-two cutoff | Digits in the exact endpoint |
+| --- | ---: | ---: | ---: |
+| [v1.0.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.0.0) | 15,584 | $2^{19486}$ | 5,866 |
+| [v1.1.0](Lean/Erdos287.lean) | 16,590 | $2^{20816}$ | 6,267 |
+
+The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. This version adds 1,006 witnesses to the second data table. All 974 earlier block sources are unchanged. The digit count describes a single endpoint. Some 6,267-digit integers exceed it.
+
+## What remains to be proved
+
+The first maximum outside this certificate is $B+1$. The argument in [§2 of the exposition](EXPOSITION.md#2-turning-two-omissions-into-an-interval) would cover it with a prime $q>137$ and an integer $r\ge 1$ such that $2q^r+1$ is prime and
+
+$$
+2q^r+1\le B+1\le\left\lfloor16q^r/3\right\rfloor.
+$$
+
+One more pair would only extend the finite range. A proof by this method would need an unbounded chain of overlapping or adjacent intervals, or a separate argument that handles all remaining maxima. Even infinitely many suitable pairs would leave a gap in the proof if their intervals were too far apart.
 
 ## Reproduce the theorem
 
 Install [elan](https://github.com/leanprover/elan) and Git. From the project root, run
 
 ```sh
-export LEAN_NUM_THREADS=4
+export LEAN_NUM_THREADS=1
 lake exe cache get Mathlib.Algebra.BigOperators.Intervals \
   Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Basic \
   Mathlib.Data.Nat.Prime.Basic Mathlib.NumberTheory.LucasPrimality \
@@ -31,13 +50,15 @@ lake build
 lake env lean Lean/Erdos287.lean
 ```
 
-[Lean 4.33.1](lean-toolchain) and [mathlib](lake-manifest.json) are pinned. The cache command downloads dependencies. The local certificate still has to be checked. For both headline theorems the expected axiom list is `[propext, Classical.choice, Quot.sound]`.
+[Lean 4.33.1](lean-toolchain) and [mathlib](lake-manifest.json) are pinned. The cache command downloads dependencies. The single-thread setting limits peak memory on large blocks. The local certificate still has to be checked. For both headline theorems the expected axiom list is `[propext, Classical.choice, Quot.sound]`.
 
 ## How the proof fits together
 
 1. [LocalGap](Lean/LocalGap.lean) handles $n_k\le738$ and proves that a single pair $2q^r,2q^r+1$ rules out an interval of possible maxima when $q>137$ and $2q^r+1$ are prime.
 2. [RowPrimality](Lean/RowPrimality.lean) proves the primality tests used by the certificate. [JoinWindows](Lean/JoinWindows.lean) checks that the intervals leave no gap.
-3. [974 blocks](Lean) contain 15,584 witnesses. [Through19486](Lean/Through19486.lean) joins them to the small cases and proves the comparison with the power of two.
+3. [1,037 blocks](Lean) contain 16,590 witnesses. [Through20816](Lean/Through20816.lean) joins them to the small cases and proves the comparison with the power of two.
+
+The [clean build workflow](.github/workflows/certificate.yml) distributes the blocks over 16 Linux jobs and checks the joined theorem in a final job.
 
 The two [data tables](data) suffice to regenerate the blocks. An independent Python arithmetic check uses a different small-case argument and Pocklington's criterion. Neither Python nor a primality oracle is part of the Lean proof.
 
@@ -53,4 +74,4 @@ Related finite work includes [Woett's good-prime chains](https://www.erdosproble
 
 OpenAI Codex developed the mathematical arguments, generated witnesses and formal proofs, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
 
-The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The preprint (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).
+The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The certificate note (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).

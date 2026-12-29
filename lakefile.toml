@@ -1,5 +1,5 @@
 name = "erdos287"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["Erdos287"]
 
 [[require]]
@@ -13,7 +13,7 @@ srcDir = "Lean"
 # Explicit module names preserve the checked source files and their imports.
 globs = [
   "Erdos287", "JoinWindows", "LocalGap", "RowPrimality",
-  "Through19486", "WindowBlock00000", "WindowBlock00016", "WindowBlock00032",
+  "Through20816", "WindowBlock00000", "WindowBlock00016", "WindowBlock00032",
   "WindowBlock00048", "WindowBlock00064", "WindowBlock00080", "WindowBlock00096",
   "WindowBlock00112", "WindowBlock00128", "WindowBlock00144", "WindowBlock00160",
   "WindowBlock00176", "WindowBlock00192", "WindowBlock00208", "WindowBlock00224",
@@ -257,4 +257,20 @@ globs = [
   "WindowBlock15408", "WindowBlock15424", "WindowBlock15440", "WindowBlock15456",
   "WindowBlock15472", "WindowBlock15488", "WindowBlock15504", "WindowBlock15520",
   "WindowBlock15536", "WindowBlock15552", "WindowBlock15568",
+  "WindowBlock15584", "WindowBlock15600", "WindowBlock15616", "WindowBlock15632",
+  "WindowBlock15648", "WindowBlock15664", "WindowBlock15680", "WindowBlock15696",
+  "WindowBlock15712", "WindowBlock15728", "WindowBlock15744", "WindowBlock15760",
+  "WindowBlock15776", "WindowBlock15792", "WindowBlock15808", "WindowBlock15824",
+  "WindowBlock15840", "WindowBlock15856", "WindowBlock15872", "WindowBlock15888",
+  "WindowBlock15904", "WindowBlock15920", "WindowBlock15936", "WindowBlock15952",
+  "WindowBlock15968", "WindowBlock15984", "WindowBlock16000", "WindowBlock16016",
+  "WindowBlock16032", "WindowBlock16048", "WindowBlock16064", "WindowBlock16080",
+  "WindowBlock16096", "WindowBlock16112", "WindowBlock16128", "WindowBlock16144",
+  "WindowBlock16160", "WindowBlock16176", "WindowBlock16192", "WindowBlock16208",
+  "WindowBlock16224", "WindowBlock16240", "WindowBlock16256", "WindowBlock16272",
+  "WindowBlock16288", "WindowBlock16304", "WindowBlock16320", "WindowBlock16336",
+  "WindowBlock16352", "WindowBlock16368", "WindowBlock16384", "WindowBlock16400",
+  "WindowBlock16416", "WindowBlock16432", "WindowBlock16448", "WindowBlock16464",
+  "WindowBlock16480", "WindowBlock16496", "WindowBlock16512", "WindowBlock16528",
+  "WindowBlock16544", "WindowBlock16560", "WindowBlock16576",
 ]

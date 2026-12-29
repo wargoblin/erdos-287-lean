@@ -8,4 +8,4 @@ authors:
 version: "1.2.0"
 license: Apache-2.0
 repository-code: "https://github.com/wargoblin/erdos-287-lean"
-abstract: "A 16903-row certificate proves the gap conjecture through a specific 6391-digit bound on the largest denominator. The unrestricted problem remains open."
+abstract: "A 16937-row certificate proves the gap conjecture through a specific 6405-digit bound on the largest denominator. The unrestricted problem remains open."

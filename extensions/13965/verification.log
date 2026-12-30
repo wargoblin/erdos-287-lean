@@ -1,0 +1,15 @@
+ℹ [2206/2246] Built LocalGap (10s)
+info: Lean/LocalGap.lean:371:0: 'LocalGap287.gap_of_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/LocalGap.lean:372:0: 'LocalGap287.small_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2245/2246] Built RowPrimality (4.0s)
+info: Lean/RowPrimality.lean:116:0: 'LocalGap287.largeCheck_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/RowPrimality.lean:179:0: 'LocalGap287.smallCheck_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2246/2246] Built JoinWindows (4.1s)
+info: Lean/JoinWindows.lean:69:0: 'LocalGap287.covers_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/JoinWindows.lean:70:0: 'LocalGap287.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/JoinWindows.lean:71:0: 'LocalGap287.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2246 jobs).
+
+'LocalGap287.After21959.batch0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalGap287.After21959.certifiedFromPrior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalGap287.After21959.throughPowerFromPrior' depends on axioms: [propext, Classical.choice, Quot.sound]

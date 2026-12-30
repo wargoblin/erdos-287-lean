@@ -2,6 +2,8 @@
 
 **Vasil Zakiev · Version 1.4.0 · 30 December 2026**
 
+**31 December 2026 interim update:** [two new kernel-checked witness rows](extensions/13965/README.md) extend the finite endpoint to approximately $1.83306\times 10^{6611}$ (6,612 digits, above $2^{21962}$), conditional on the published v1.4.0 certificate below. The new interval was verified separately in Lean; the integrated release and its original bound are unchanged.
+
 [Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
 Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If

@@ -1,5 +1,5 @@
 name = "erdos287"
-version = "1.6.0"
+version = "1.7.0"
 defaultTargets = ["Erdos287"]
 
 [[require]]
@@ -13,7 +13,7 @@ srcDir = "Lean"
 # Explicit module names preserve the checked source files and their imports.
 globs = [
   "Erdos287", "JoinWindows", "LocalGap", "RowPrimality",
-  "Through21962", "WindowBlock00000", "WindowBlock00016", "WindowBlock00032",
+  "Through21995", "WindowBlock00000", "WindowBlock00016", "WindowBlock00032",
   "WindowBlock00048", "WindowBlock00064", "WindowBlock00080", "WindowBlock00096",
   "WindowBlock00112", "WindowBlock00128", "WindowBlock00144", "WindowBlock00160",
   "WindowBlock00176", "WindowBlock00192", "WindowBlock00208", "WindowBlock00224",
@@ -288,4 +288,5 @@ globs = [
   "WindowBlock17280", "WindowBlock17296", "WindowBlock17312", "WindowBlock17328",
   "WindowBlock17344", "WindowBlock17360", "WindowBlock17376", "WindowBlock17392",
   "WindowBlock17408", "WindowBlock17424", "WindowBlock17440", "WindowBlock17456",
+  "WindowBlock17472",
 ]

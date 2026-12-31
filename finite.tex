@@ -7,7 +7,7 @@
 \definecolor{slate}{HTML}{526573}
 \hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,
   pdftitle={A Lean certificate for a finite range of Erdos problem 287},
-  pdfsubject={A 6622-digit bound on the largest denominator},
+  pdfsubject={A 6628-digit bound on the largest denominator},
   pdfauthor={Vasil Zakiev}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4.2pt}
@@ -34,7 +34,7 @@
   \pagestyle{fancy}\fancyhf{}
   \fancyhead[L]{\small\sffamily\color{teal}Erd\H{o}s problem 287}
   \fancyhead[R]{\small\sffamily\color{slate}31 December 2026}
-  \fancyfoot[L]{\footnotesize\sffamily\color{slate}Certificate v1.7.0\quad/\quad A finite exclusion}
+  \fancyfoot[L]{\footnotesize\sffamily\color{slate}Certificate v1.8.0\quad/\quad A finite exclusion}
   \fancyfoot[R]{\small\sffamily\thepage}
   \renewcommand{\headrulewidth}{0.25pt}
 \fi
@@ -43,21 +43,21 @@
 \raggedbottom
 {\sffamily\bfseries\fontsize{24}{28}\selectfont
 A Lean certificate for a finite range\\of Erd\H{o}s problem 287\par}
-{\sffamily\color{slate}Vasil Zakiev\quad\textperiodcentered\quad Certificate v1.7.0\par}
+{\sffamily\color{slate}Vasil Zakiev\quad\textperiodcentered\quad Certificate v1.8.0\par}
 \vspace{2pt}
-\lead{Abstract.} Can distinct integers greater than one have reciprocals summing to one if every consecutive gap is at most two? We rule this out whenever the largest denominator is at most a specified 6,622-digit integer. The proof uses the prime-power construction of Wankang Chen [2, \S10]. A certificate of 17,482 overlapping intervals joins elementary small cases to the stated endpoint. Lean checks the primality witnesses and every interval join. The unrestricted problem remains open.
+\lead{Abstract.} Can distinct integers greater than one have reciprocals summing to one if every consecutive gap is at most two? We rule this out whenever the largest denominator is at most a specified 6,628-digit integer. The proof uses the prime-power construction of Wankang Chen [2, \S10]. A certificate of 17,497 overlapping intervals joins elementary small cases to the stated endpoint. Lean checks the primality witnesses and every interval join. The unrestricted problem remains open.
 
 \sect{1}{The finite theorem}
 Let \(1<n_1<\cdots<n_k\) be integers with \(k\ge2\), and put \(a=n_1\) and \(M=n_k\). Erd\H{o}s and Graham [1] ask whether the equation \(\sum_i 1/n_i=1\) forces a gap of at least three. The example \(1/2+1/3+1/6=1\) shows that three would be sharp.
 
 \lead{Theorem.} If \(\sum_{i=1}^{k}1/n_i=1\) and
 \[
- M\le B=\left\lfloor5.4365636566\cdot 14522891416637^{503}\right\rfloor,
- \qquad 2^{21995}<B<2^{21996},
+ M\le B=\left\lfloor5.4365636566\cdot 5233293021239^{521}\right\rfloor,
+ \qquad 2^{22015}<B<2^{22016},
 \]
 then \(n_{i+1}-n_i\ge3\) for some \(1\le i<k\).
 
-The formalization follows the statement in [3]. The endpoint is inclusive. A counterexample with \(M>B\) would lie outside the theorem, even if \(M\) also had 6,622 digits.
+The formalization follows the statement in [3]. The endpoint is inclusive. A counterexample with \(M>B\) would lie outside the theorem, even if \(M\) also had 6,628 digits.
 
 \sect{2}{Forcing two consecutive omissions}
 \lead{Lemma 1.} Let \(t=q^r\le M\) with \(q\) prime and \(r\ge1\). Put \(h=\lfloor M/t\rfloor\) and \(D=\operatorname{lcm}(1,\ldots,h)\). If
@@ -117,9 +117,9 @@ Start at \(A=738\). For each row \((q,r)\), check \(q>137\), \(r\ge1\), primalit
 \[
            2q^r\le A<\left\lfloor 2cq^r\right\rfloor .
 \]
-Then replace \(A\) by the right endpoint. By Lemma 2 this proves the claim at every previously uncovered integer through the new endpoint. There are \(3,491\) rows in the first table and \(13,991\) in the second. The last pair is \((14522891416637,503)\), giving exactly \(A=B\). Integer comparisons give \(10^{6621}\le B<10^{6622}\) and the two powers of two in the theorem. This completes the proof with the finite checks described below. \stopproof
+Then replace \(A\) by the right endpoint. By Lemma 2 this proves the claim at every previously uncovered integer through the new endpoint. There are \(3,491\) rows in the first table and \(14,006\) in the second. The last pair is \((5233293021239,521)\), giving exactly \(A=B\). Integer comparisons give \(10^{6627}\le B<10^{6628}\) and the two powers of two in the theorem. This completes the proof with the finite checks described below. \stopproof
 
-\stat{Formal check.} The source release [5] contains the tables and the Lean proof. In \texttt{Lean/LocalGap.lean} the reciprocal sum is over the reals. The small cases and the implication for a single row are proved there. \texttt{RowPrimality.lean} checks recursive Lucas certificates for \(q\) and proves the primality test for \(P=2q^r+1\). Kernel reduction checks 1,092 blocks of 16 rows and a final block of 10. \texttt{Through21995.lean} joins the blocks. In \texttt{Lean/Erdos287.lean}, \texttt{finite287Exact} states the theorem with endpoint \(B\) and \texttt{finite287} gives its power-of-two corollary.
+\stat{Formal check.} The source release [5] contains the tables and the Lean proof. In \texttt{Lean/LocalGap.lean} the reciprocal sum is over the reals. The small cases and the implication for a single row are proved there. \texttt{RowPrimality.lean} checks recursive Lucas certificates for \(q\) and proves the primality test for \(P=2q^r+1\). Kernel reduction checks 1,093 blocks of 16 rows and a final block of 9. \texttt{Through22015.lean} joins the blocks. In \texttt{Lean/Erdos287.lean}, \texttt{finite287Exact} states the theorem with endpoint \(B\) and \texttt{finite287} gives its power-of-two corollary.
 
 \stat{Arithmetic cross-check.} A separate Python program checks the same tables using trial division for \(q\). For \(P\), it verifies
 \[
@@ -128,18 +128,18 @@ Then replace \(A\) by the right endpoint. By Lemma 2 this proves the claim at ev
 \]
 For each prime \(\ell\mid P\), the order of \(2\bmod\ell\) divides \(2q^r\) and does not divide \(2q^{r-1}\). Thus \(q^r\mid\ell-1\), so \(\ell>\sqrt P\). This proves primality. The formal theorem stands independently of this program.
 
-\stat{Reproduction.} In [5], \texttt{VERIFICATION.md} gives the commands for Lean 4.33.1 with the pinned mathlib revision, and for the arithmetic replay. Each data line consists of an index, a prime \(q\) and an exponent \(r\). Read the dyadic table first, then \texttt{total-13990.txt}. The indices restart at zero in the second table. Only the primes, exponents and joins are needed for the proof.
+\stat{Reproduction.} In [5], \texttt{VERIFICATION.md} gives the commands for Lean 4.33.1 with the pinned mathlib revision, and for the arithmetic replay. Each data line consists of an index, a prime \(q\) and an exponent \(r\). Read the dyadic table first, then \texttt{total-14005.txt}. The indices restart at zero in the second table. Only the primes, exponents and joins are needed for the proof.
 
 \stat{Scope.} The contribution is the explicit finite certificate and its formal verification. The construction follows [2]. The separate Lean development [4] gives a 3,471-digit endpoint at the cited revision. No priority claim or assertion of infinitely many suitable prime pairs is needed.
 
 \begingroup\small\setlength{\parskip}{3pt}
-\lead{AI disclosure.} OpenAI Dot found the last 27 witnesses, including the 25 added here. OpenAI Codex developed the argument and earlier certificate, integrated the new rows, checked the proof and drafted this text. There has been no external peer review.
+\lead{AI disclosure.} OpenAI Dot found the last 42 witnesses, including the 15 added here. OpenAI Codex developed the argument and earlier certificate, integrated the new rows, checked the proof and drafted this text. There has been no external peer review.
 
 {\sffamily\bfseries\color{teal}References and reproducibility\par}
 \refs{1}{P. Erd\H{o}s and R. L. Graham (1980).}{Old and New Problems and Results in Combinatorial Number Theory, p.~33. \href{https://www.erdosproblems.com/287}{Problem 287}.}
 \refs{2}{W. Chen.}{\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint/blob/46a0a033aaa06c6cfdde90d54b02e5c3a2d116e2/effective_main/erdos287_effective_main.tex\#L3024-L3079}{An Effective Theorem for Erd\H{o}s Problem 287}, \S10, revision 46a0a03.}
 \refs{3}{Formal Conjectures.}{\href{https://github.com/google-deepmind/formal-conjectures/blob/072572e53e08a232a06d93b08999e79c6414cb0e/FormalConjectures/ErdosProblems/287.lean}{Statement of Erd\H{o}s problem 287}, revision 072572e.}
 \refs{4}{M. Tobi.}{\href{https://github.com/mmayasaurus/erdos-287-lean/blob/886342afdce863a87ff036d50fd486afb1b1985d/experiments/W1181.lean}{Erd\H{o}s problem 287, Lean window W1181}, revision 886342a.}
-\refs{5}{V. Zakiev.}{\href{https://github.com/wargoblin/erdos-287-lean/tree/v1.7.0}{Certificate, Lean sources and reproduction instructions}, v1.7.0.}
+\refs{5}{V. Zakiev.}{\href{https://github.com/wargoblin/erdos-287-lean/tree/v1.8.0}{Certificate, Lean sources and reproduction instructions}, v1.8.0.}
 \endgroup
 \end{document}

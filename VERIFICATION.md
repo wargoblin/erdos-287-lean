@@ -2,7 +2,7 @@
 
 ## Lean
 
-Follow the [build instructions](README.md#reproduce-the-theorem) from a checkout without a project build directory. The toolchain is Lean 4.33.1 (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`). The manifest fixes mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. An initial build needs network access for the dependencies. The 1,091 blocks take substantially longer to check than the general lemmas. Rerunning `lake build` reuses finished blocks.
+Follow the [build instructions](README.md#reproduce-the-theorem) from a checkout without a project build directory. The toolchain is Lean 4.33.1 (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`). The manifest fixes mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. An initial build needs network access for the dependencies. The 1,092 blocks take substantially longer to check than the general lemmas. Rerunning `lake build` reuses finished blocks.
 
 Inspect [Erdos287.lean](Lean/Erdos287.lean). It quantifies over strictly increasing sequences of natural numbers with first term greater than one. The reciprocal sum is in the reals, and the maximum is taken over all $k-1$ adjacent pairs. The division by 3 in the exact bound is natural-number division.
 
@@ -13,7 +13,7 @@ The final audit should include
 'finite287' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-[The row checker](Lean/JoinWindows.lean) reduces every batch with `decide +kernel`. It checks the starting interval, both primality witnesses and the inequality required to join each row. [The primality proof](Lean/RowPrimality.lean) uses recursive factor certificates for $q$ and Lucas's test with base $2$ or $-2$ for $2q^r+1$. The last step of [the joined proof](Lean/Through21959.lean) checks the power-of-two lower bound. No primality claim from the generator is assumed.
+[The row checker](Lean/JoinWindows.lean) reduces every batch with `decide +kernel`. It checks the starting interval, both primality witnesses and the inequality required to join each row. [The primality proof](Lean/RowPrimality.lean) uses recursive factor certificates for $q$ and Lucas's test with base $2$ or $-2$ for $2q^r+1$. The last step of [the joined proof](Lean/Through21962.lean) checks the power-of-two lower bound. No primality claim from the generator is assumed.
 
 ## Independent arithmetic check
 
@@ -21,7 +21,7 @@ Use Python 3.9 or later. With [uv](https://docs.astral.sh/uv/) the command below
 
 ```sh
 uv run --python 3.13 --no-project --with gmpy2==2.3.2 \
-  python -uB data/verify-dyadic-prime-powers.py --tail data/total-13963.txt 21959
+  python -uB data/verify-dyadic-prime-powers.py --tail data/total-13965.txt 21962
 ```
 
 Expected output
@@ -29,10 +29,10 @@ Expected output
 ```text
 Verified 2..682 and 3491 pairs through 2^3500.
 Last covered integer has 1054 digits.
-Verified 13964 additional pairs through 2^21959.
+Verified 13966 additional pairs through 2^21962.
 ```
 
-For a slower run using only the standard library, use `python3 -uB data/verify-dyadic-prime-powers.py --stdlib --tail data/total-13963.txt 21959`. Omitting `--tail` checks only the first table.
+For a slower run using only the standard library, use `python3 -uB data/verify-dyadic-prime-powers.py --stdlib --tail data/total-13965.txt 21962`. Omitting `--tail` checks only the first table.
 
 The Python check starts by ruling out $M\le682$ with exact rational arithmetic. The first prime-power interval starts at 563, so this shorter prefix suffices. For each row the program verifies $q$ by trial division and writes $P=2q^r+1$. It checks
 
@@ -45,29 +45,29 @@ For every prime factor $\ell$ of $P$, the order of $2$ modulo $\ell$ must then b
 
 ## Data and regeneration
 
-Each row holds three decimal integers, the index, $q$ and $r$. In the first table, $9\le i\le3499$ and $2^i<2q^r\le(4/3)2^i$. In the second, $0\le j\le13963$ and $X_j<2q^r\le(16/15)X_j$ for $X_j=2^{3500}(5/2)^j$. These ranges explain how the witnesses were spaced. Lean only needs the actual joins.
+Each row holds three decimal integers, the index, $q$ and $r$. In the first table, $9\le i\le3499$ and $2^i<2q^r\le(4/3)2^i$. In the second, $0\le j\le13965$ and $X_j<2q^r\le(16/15)X_j$ for $X_j=2^{3500}(5/2)^j$. These ranges explain how the witnesses were spaced. Lean only needs the actual joins.
 
 SHA-256 digests of the two text files with LF line endings
 
 ```text
 a312a3d4547ba559610710ac72bca7042942e79c951c5b2b4260cbdbeb352686  data/2026-12-12-dyadic-prime-powers.txt
-411c38aed20e2919ca456f0123c57b8cce9b189720b209459ef89a4ba980fa87  data/total-13963.txt
+5fb270eb3ed88041489c6c78e43d1e5c30cbd1836d4bd38728b5ac7693543235  data/total-13965.txt
 ```
 
-To reconstruct the 1,091 blocks and their join in a fresh directory, run the following from the root with a POSIX shell and Python 3.9 or later. The comparisons should finish silently with exit status zero.
+To reconstruct the 1,092 blocks and their join in a fresh directory, run the following from the root with a POSIX shell and Python 3.9 or later. The comparisons should finish silently with exit status zero.
 
 ```sh
 out=$(mktemp -d)
 python3 -B data/emit-windows.py --parts "$out/Blocks" \
-  data/2026-12-12-dyadic-prime-powers.txt data/total-13963.txt \
-  > "$out/Through21959.lean"
+  data/2026-12-12-dyadic-prime-powers.txt data/total-13965.txt \
+  > "$out/Through21962.lean"
 for f in "$out"/Blocks/*.lean; do cmp "$f" "Lean/${f##*/}" || exit 1; done
-cmp "$out/Through21959.lean" Lean/Through21959.lean
+cmp "$out/Through21962.lean" Lean/Through21962.lean
 ```
 
 ## Release checks
 
-The [v1.3.0](https://github.com/wargoblin/erdos-287-lean/tree/v1.3.0) ratio table is the first 13,522 rows of the new one. Its SHA-256 digest is `ed4016c10d04cccb43b16845e583fdc39998c587152ea5db13725a54e399669d`. Regeneration with CPython 3.13.18 reproduced all 1,063 complete block files byte for byte. The last five witnesses of v1.3.0 and 442 additional witnesses fill 27 blocks of 16 rows and one block of 15.
+The [v1.4.0](https://github.com/wargoblin/erdos-287-lean/tree/v1.4.0) ratio table is the first 13,964 rows of the new one. Its SHA-256 digest is `411c38aed20e2919ca456f0123c57b8cce9b189720b209459ef89a4ba980fa87`. The two appended rows are exactly [the witnesses from PR #5](extensions/13965/rows.txt). Regeneration with CPython 3.13.18 reproduced all 1,090 complete blocks byte for byte. The first new witness completes the previous 15-row block. The second starts a new block.
 
 The [GitHub Actions workflow](.github/workflows/certificate.yml) starts with no project build directory. It assigns every sixteenth block to the same worker to distribute the cost of the large exponents. Each worker builds its blocks from source. The final job checks for every expected compiled module, runs `lake build` with the outputs from this run and checks both public axiom reports. The [run history](https://github.com/wargoblin/erdos-287-lean/actions/workflows/certificate.yml) records the outcomes.
 

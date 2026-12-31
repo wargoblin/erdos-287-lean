@@ -1,16 +1,16 @@
 # A Lean certificate for a finite range of Erdős problem 287
 
-**Vasil Zakiev · Version 1.7.0 · 31 December 2026**
+**Vasil Zakiev · Version 1.8.0 · 31 December 2026**
 
 [Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
 Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If
 
 $$
-n_k\le B=\left\lfloor5.4365636566\cdot14522891416637^{503}\right\rfloor,
+n_k\le B=\left\lfloor5.4365636566\cdot5233293021239^{521}\right\rfloor,
 $$
 
-then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{21995}$. The bound $B$ has 6,622 decimal digits.
+then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{22015}$. The bound $B$ has 6,628 decimal digits.
 
 The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write out the sum, the bound and the maximum gap. They cover every largest denominator up to the stated limits. The unrestricted problem remains open.
 
@@ -27,9 +27,10 @@ The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write
 | [v1.4.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.4.0) | 17,455 | $2^{21959}$ | 6,611 |
 | [v1.5.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.5.0) | 17,457 | $2^{21962}$ | 6,612 |
 | [v1.6.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.6.0) | 17,457 | $2^{21962}$ | 6,612 |
-| [v1.7.0](Lean/Erdos287.lean) | 17,482 | $2^{21995}$ | 6,622 |
+| [v1.7.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.7.0) | 17,482 | $2^{21995}$ | 6,622 |
+| [v1.8.0](Lean/Erdos287.lean) | 17,497 | $2^{22015}$ | 6,628 |
 
-The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. OpenAI Dot supplied [two witnesses in v1.5.0](extensions/13965/README.md). Version 1.6.0 sharpened Chen's harmonic estimate by using $2.7182818283<e$. Version 1.7.0 adds [25 more witnesses from Dot](data/total-13990.txt#L13967-L13991), increasing the exact endpoint by a factor of about 9.474 billion over v1.6.0. The endpoint is approximately $1.77022671\times10^{6621}$. Some 6,622-digit integers exceed it.
+The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. OpenAI Dot supplied [two witnesses in v1.5.0](extensions/13965/README.md). Version 1.6.0 sharpened Chen's harmonic estimate by using $2.7182818283<e$. Version 1.7.0 added [25 witnesses from Dot](data/total-14005.txt#L13967-L13991). With [15 more](data/total-14005.txt#L13992-L14006), v1.8.0 raises the endpoint by a factor of about 931,318 over v1.7.0. The endpoint is approximately $1.64864345\times10^{6627}$. Some 6,628-digit integers exceed it.
 
 ## What remains to be proved
 
@@ -43,7 +44,7 @@ One more pair would only extend the finite range. A proof by this method would n
 
 ## Contributing
 
-For a numerical extension, start after index 13990 in [the second table](data/total-13990.txt). Check [open pull requests](https://github.com/wargoblin/erdos-287-lean/pulls) for overlapping work. A small PR with the new rows, the base commit and a reproducible check is enough for review. See the [two-row example](extensions/13965/README.md) and [verification instructions](VERIFICATION.md). For a new argument, state which assumptions it needs and which cases remain open.
+For a numerical extension, start after index 14005 in [the second table](data/total-14005.txt). Check [open pull requests](https://github.com/wargoblin/erdos-287-lean/pulls) for overlapping work. A small PR with the new rows, the base commit and a reproducible check is enough for review. See the [two-row example](extensions/13965/README.md) and [verification instructions](VERIFICATION.md). For a new argument, state which assumptions it needs and which cases remain open.
 
 ## Reproduce the theorem
 
@@ -66,7 +67,7 @@ lake env lean Lean/Erdos287.lean
 
 1. [LocalGap](Lean/LocalGap.lean) handles $n_k\le738$ and proves that a single pair $2q^r,2q^r+1$ rules out an interval of possible maxima when $q>137$ and $2q^r+1$ are prime.
 2. [RowPrimality](Lean/RowPrimality.lean) proves the primality tests used by the certificate. [JoinWindows](Lean/JoinWindows.lean) checks that the intervals leave no gap.
-3. [1,093 blocks](Lean) contain 17,482 witnesses. [Through21995](Lean/Through21995.lean) joins them to the small cases and proves the comparison with the power of two.
+3. [1,094 blocks](Lean) contain 17,497 witnesses. [Through22015](Lean/Through22015.lean) joins them to the small cases and proves the comparison with the power of two.
 
 The [clean build workflow](.github/workflows/certificate.yml) distributes the blocks over 16 Linux jobs and checks the joined theorem in a final job.
 
@@ -82,6 +83,6 @@ Related finite work includes [Woett's good-prime chains](https://www.erdosproble
 
 ## AI use and licence
 
-OpenAI Dot found the last 27 witnesses, two in v1.5.0 and 25 in v1.7.0. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
+OpenAI Dot found the last 42 witnesses, two in v1.5.0, 25 in v1.7.0 and 15 in v1.8.0. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
 
 The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The certificate note (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).

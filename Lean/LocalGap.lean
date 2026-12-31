@@ -191,9 +191,9 @@ theorem omit_top {S : Finset ℕ} (hpos : ∀ n ∈ S, 0 < n)
     exact Nat.div_pos (Nat.le_of_dvd hHpos (hH _ (hmem m hm))) (mem_Icc.mp (hmem m hm)).1
   exact hbound.not_ge (Nat.le_of_dvd hsum hd)
 
-/-- If the sum is one and 3 M ≤ 8 a then some denominator is at most a. -/
-theorem first_le {S : Finset ℕ} {a M : ℕ} (ha : 0 < a) (ham : a ≤ M)
-    (hM : ∀ n ∈ S, n ≤ M) (hsize : 3 * M ≤ 8 * a)
+/-- If M/a ≤ 2.7182818283 < exp 1, the reciprocals above a cannot sum to one. -/
+theorem first_le_harmonic {S : Finset ℕ} {a M : ℕ} (ha : 0 < a) (ham : a ≤ M)
+    (hM : ∀ n ∈ S, n ≤ M) (hsize : 10000000000 * M ≤ 27182818283 * a)
     (hs : ∑ n ∈ S, 1 / (n : ℝ) = 1) : ∃ n ∈ S, n ≤ a := by
   by_contra! h
   have hn : S ⊆ Icc (a + 1) M := fun n hn => mem_Icc.mpr ⟨h n hn, hM n hn⟩
@@ -201,11 +201,11 @@ theorem first_le {S : Finset ℕ} {a M : ℕ} (ha : 0 < a) (ham : a ≤ M)
   have hm' : 0 < (M : ℝ) := by exact_mod_cast ha.trans_le ham
   have hsmall : Real.log M - Real.log a < 1 := by
     rw [← Real.log_div hm'.ne' ha'.ne', Real.log_lt_iff_lt_exp (by positivity)]
-    apply lt_of_le_of_lt (b := (8 : ℝ) / 3)
-    · rw [div_le_div_iff₀ ha' (by norm_num : (0 : ℝ) < 3)]
-      have h' : (3 : ℝ) * M ≤ 8 * a := by exact_mod_cast hsize
+    apply lt_of_le_of_lt (b := (27182818283 : ℝ) / 10000000000)
+    · rw [div_le_div_iff₀ ha' (by norm_num : (0 : ℝ) < 10000000000)]
+      have h' : (10000000000 : ℝ) * M ≤ 27182818283 * a := by exact_mod_cast hsize
       linarith
-    exact lt_trans (by norm_num) Real.exp_one_gt_d9
+    exact lt_of_eq_of_lt (by norm_num) Real.exp_one_gt_d9
   let f (n : ℕ) := Real.log ((n : ℝ) - 1)
   have heq : ∑ n ∈ Icc (a + 1) M, (f (n + 1) - f n) =
       Real.log M - Real.log a := by
@@ -232,10 +232,10 @@ theorem first_le {S : Finset ℕ} {a M : ℕ} (ha : 0 < a) (ham : a ≤ M)
   exact hsmall.not_ge hle
 
 /-- A gap follows from a forbidden pair just above the harmonic threshold. -/
-theorem gap_at_cut {k : ℕ} {s : Fin k → ℕ} {a M : ℕ}
+theorem gap_at_cut_harmonic {k : ℕ} {s : Fin k → ℕ} {a M : ℕ}
     (hs : StrictMono s) (hsum : ∑ i : Fin k, 1 / (s i : ℝ) = 1)
     (hM : ∀ i, s i ≤ M) (hlast : ∃ i, s i = M)
-    (ha : 0 < a) (hbelow : a + 1 ≤ M) (hsize : 3 * M ≤ 8 * a)
+    (ha : 0 < a) (hbelow : a + 1 ≤ M) (hsize : 10000000000 * M ≤ 27182818283 * a)
     (miss : ∀ i, s i ≠ a ∧ s i ≠ a + 1) : 3 ≤ maxGap s := by
   have hsub : ∀ n ∈ univ.image s, n ≤ M := by
     intro n hn
@@ -244,20 +244,20 @@ theorem gap_at_cut {k : ℕ} {s : Fin k → ℕ} {a M : ℕ}
   have hmass : ∑ n ∈ univ.image s, 1 / (n : ℝ) = 1 := by
     rw [sum_image hs.injective.injOn]
     exact hsum
-  obtain ⟨n, hn, hna⟩ := first_le ha (by omega : a ≤ M) hsub hsize hmass
+  obtain ⟨n, hn, hna⟩ := first_le_harmonic ha (by omega : a ≤ M) hsub hsize hmass
   obtain ⟨i, _, rfl⟩ := mem_image.mp hn
   obtain ⟨j, hj⟩ := hlast
   exact gap_of_omissions ⟨i, lt_of_le_of_ne hna (miss i).1⟩
     ⟨j, by have := (miss j).2; omega⟩ miss hs
 
 /-- One certified row rules out an entire interval of largest denominators. -/
-theorem gap_of_row {k : ℕ} (hk : 2 ≤ k) (s : Fin k → ℕ)
+theorem gap_of_row_harmonic {k : ℕ} (hk : 2 ≤ k) (s : Fin k → ℕ)
     (hs : StrictMono s) (hfirst : 1 < s ⟨0, by omega⟩)
     (hsum : ∑ i : Fin k, 1 / (s i : ℝ) = 1)
     {q r : ℕ} (hq : q.Prime) (hqbig : 137 < q) (hr : 0 < r)
     (hP : (2 * q ^ r + 1).Prime)
     (hlo : 2 * q ^ r + 1 ≤ s ⟨k-1, by omega⟩)
-    (hhi : 3 * s ⟨k-1, by omega⟩ ≤ 16 * q ^ r) : 3 ≤ maxGap s := by
+    (hhi : 5000000000 * s ⟨k-1, by omega⟩ ≤ 27182818283 * q ^ r) : 3 ≤ maxGap s := by
   let M := s ⟨k-1, by omega⟩
   let S := univ.image s
   have hM : ∀ i, s i ≤ M := fun i => hs.monotone (by change i.val ≤ k-1; omega)
@@ -274,7 +274,7 @@ theorem gap_of_row {k : ℕ} (hk : 2 ≤ k) (s : Fin k → ℕ)
     intro n hn
     obtain ⟨i, _, rfl⟩ := mem_image.mp hn
     exact hM i
-  change 3 * M ≤ 16 * q ^ r at hhi
+  change 5000000000 * M ≤ 27182818283 * q ^ r at hhi
   have left := omit_top (b := 5) (H := 60) hpos hmass hq hr
     (by intro n hn; have := hmax n hn; omega)
     (by decide) (by decide)
@@ -283,7 +283,7 @@ theorem gap_of_row {k : ℕ} (hk : 2 ≤ k) (s : Fin k → ℕ)
     (by intro n hn; have := hmax n hn; rw [pow_one]; omega)
     (by decide) (by decide)
     (lt_of_eq_of_lt (by decide : ∑ j ∈ Icc 1 2, 2 / j = 3) (by omega))
-  apply gap_at_cut hs hsum hM ⟨⟨k-1, by omega⟩, rfl⟩
+  apply gap_at_cut_harmonic hs hsum hM ⟨⟨k-1, by omega⟩, rfl⟩
     (by omega : 0 < 2 * q ^ r) hlo (by omega)
   intro i
   have hi : s i ∈ S := mem_image.mpr ⟨i, mem_univ _, rfl⟩
@@ -292,6 +292,28 @@ theorem gap_of_row {k : ℕ} (hk : 2 ≤ k) (s : Fin k → ℕ)
     exact left _ hi (by rw [h]; exact dvd_mul_left _ _)
   · intro h
     exact right _ hi (by rw [pow_one, h])
+
+-- Keep the original 8/3 cut and 16/3 row interfaces for earlier certificates.
+theorem first_le {S : Finset ℕ} {a M : ℕ} (ha : 0 < a) (ham : a ≤ M)
+    (hM : ∀ n ∈ S, n ≤ M) (hsize : 3 * M ≤ 8 * a)
+    (hs : ∑ n ∈ S, 1 / (n : ℝ) = 1) : ∃ n ∈ S, n ≤ a := by
+  exact first_le_harmonic ha ham hM (by omega) hs
+
+theorem gap_at_cut {k : ℕ} {s : Fin k → ℕ} {a M : ℕ}
+    (hs : StrictMono s) (hsum : ∑ i : Fin k, 1 / (s i : ℝ) = 1)
+    (hM : ∀ i, s i ≤ M) (hlast : ∃ i, s i = M)
+    (ha : 0 < a) (hbelow : a + 1 ≤ M) (hsize : 3 * M ≤ 8 * a)
+    (miss : ∀ i, s i ≠ a ∧ s i ≠ a + 1) : 3 ≤ maxGap s := by
+  exact gap_at_cut_harmonic hs hsum hM hlast ha hbelow (by omega) miss
+
+theorem gap_of_row {k : ℕ} (hk : 2 ≤ k) (s : Fin k → ℕ)
+    (hs : StrictMono s) (hfirst : 1 < s ⟨0, by omega⟩)
+    (hsum : ∑ i : Fin k, 1 / (s i : ℝ) = 1)
+    {q r : ℕ} (hq : q.Prime) (hqbig : 137 < q) (hr : 0 < r)
+    (hP : (2 * q ^ r + 1).Prime)
+    (hlo : 2 * q ^ r + 1 ≤ s ⟨k-1, by omega⟩)
+    (hhi : 3 * s ⟨k-1, by omega⟩ ≤ 16 * q ^ r) : 3 ≤ maxGap s := by
+  exact gap_of_row_harmonic hk s hs hfirst hsum hq hqbig hr hP hlo (by omega)
 
 /-- Four small parameters certify that a specific site is absent
 whenever the largest denominator is at most B. -/
@@ -368,7 +390,7 @@ theorem small_prefix {k : ℕ} (hk : 2 ≤ k) (s : Fin k → ℕ)
   · exact usePair 304 121 ⟨11,2,2,2⟩ ⟨61,1,4,12⟩ (by omega) h304 (by decide)
   exact usePair 738 277 ⟨277,1,6,60⟩ ⟨139,1,5,60⟩ (by omega) hhi (by decide)
 
-#print axioms gap_of_row
+#print axioms gap_of_row_harmonic
 #print axioms small_prefix
 
 end LocalGap287

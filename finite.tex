@@ -34,7 +34,7 @@
   \pagestyle{fancy}\fancyhf{}
   \fancyhead[L]{\small\sffamily\color{teal}Erd\H{o}s problem 287}
   \fancyhead[R]{\small\sffamily\color{slate}31 December 2026}
-  \fancyfoot[L]{\footnotesize\sffamily\color{slate}Certificate v1.5.0\quad/\quad A finite exclusion}
+  \fancyfoot[L]{\footnotesize\sffamily\color{slate}Certificate v1.6.0\quad/\quad A finite exclusion}
   \fancyfoot[R]{\small\sffamily\thepage}
   \renewcommand{\headrulewidth}{0.25pt}
 \fi
@@ -43,7 +43,7 @@
 \raggedbottom
 {\sffamily\bfseries\fontsize{24}{28}\selectfont
 A Lean certificate for a finite range\\of Erd\H{o}s problem 287\par}
-{\sffamily\color{slate}Vasil Zakiev\quad\textperiodcentered\quad Certificate v1.5.0\par}
+{\sffamily\color{slate}Vasil Zakiev\quad\textperiodcentered\quad Certificate v1.6.0\par}
 \vspace{2pt}
 \lead{Abstract.} Can distinct integers greater than one have reciprocals summing to one if every consecutive gap is at most two? We rule this out whenever the largest denominator is at most a specified 6,612-digit integer. The proof uses the prime-power construction of Wankang Chen [2, \S10]. A certificate of 17,457 overlapping intervals joins elementary small cases to the stated endpoint. Lean checks the primality witnesses and every interval join. The unrestricted problem remains open.
 
@@ -52,7 +52,7 @@ Let \(1<n_1<\cdots<n_k\) be integers with \(k\ge2\), and put \(a=n_1\) and \(M=n
 
 \lead{Theorem.} If \(\sum_{i=1}^{k}1/n_i=1\) and
 \[
- M\le B=\left\lfloor\frac{16\cdot 414776383949^{569}}{3}\right\rfloor,
+ M\le B=\left\lfloor5.4365636566\cdot 414776383949^{569}\right\rfloor,
  \qquad 2^{21962}<B<2^{21963},
 \]
 then \(n_{i+1}-n_i\ge3\) for some \(1\le i<k\).
@@ -74,18 +74,18 @@ then no multiple of \(t\) can be selected as a denominator.
 \stat{Why an interval is possible.} Fix \(t\). Until \(M\) reaches the next multiple of \(t\), the weights do not change. The same exclusion can therefore serve many values of \(M\). Pairing it with an exclusion at a neighboring integer gives a way to rule out an entire interval at once.
 
 \newpage
-\lead{Lemma 2.} Let \(q>137\) be prime and \(r\ge1\) an integer. Put \(t=q^r\). If \(P=2t+1\) is prime, the required gap exists for every maximum in the interval
+\lead{Lemma 2.} Let \(q>137\) be prime and \(r\ge1\) an integer. Put \(t=q^r\) and \(c=2.7182818283\). If \(P=2t+1\) is prime, the required gap exists for every maximum in the interval
 \begin{equation}
-              P\le M\le \left\lfloor\frac{16t}{3}\right\rfloor .
+              P\le M\le \left\lfloor2ct\right\rfloor .
 \end{equation}
 
 \stat{Proof.} The upper endpoint gives \(M<6t\) and \(M<3P\). Lemma 1 applied to \(t\) excludes \(2t\), and applied to the prime \(P\) excludes \(2t+1\). It remains to check that this pair lies within the span of the denominators. Integration gives
 \[
     1\le\sum_{m=a}^{M}\frac1m < \log\frac{M}{a-1}.
 \]
-Thus \(a-1<M/e<3M/8\). For any integer \(n\) with \(3M\le8n\) and \(n+1\le M\), we have \(a\le n<n+1\le M\). Two omissions here force a gap of at least three, or contradict the inclusion of an endpoint. Apply this observation to \(n=2t\). \stopproof
+Thus \(a-1<M/e\). Since \(c<e\), any integer \(n\) with \(M\le cn\) and \(n+1\le M\) satisfies \(a-1<n\), hence \(a\le n<n+1\le M\). Apply this to \(n=2t\). Two omissions here force a gap of at least three, or contradict the inclusion of an endpoint. \stopproof
 
-The interval (1) uses the rational lower bound \(8/3\) for \(e\). Chen's argument [2] gives the longer interval ending at \(\lfloor 2et\rfloor\). The shorter interval suffices for all the joins below.
+Chen's argument [2] gives the upper endpoint \(\lfloor 2et\rfloor\). We use the rational lower bound \(c<e\) from Mathlib's \texttt{Real.exp\_one\_gt\_d9}. Replacing the earlier \(8/3\) by \(c\) increases the final bound by about \(1.9356\%\) with the same witnesses.
 
 \sect{3}{Small maxima and the first join}
 We have \(M\ge3\). For \(M=3\), Lemma 1 with \(t=3\) excludes the maximum. For each row below, apply Lemma 1 to the two powers in the third column. They divide the two sites in the second column, respectively. The last column lists the largest \(h\) for each application.
@@ -107,15 +107,15 @@ We have \(M\ge3\). For \(M=3\), Lemma 1 with \(t=3\) excludes the maximum. For e
 \hline
 \end{tabular}
 \end{center}
-For every row \(n+1\le M\) and \(3M\le8n\). In the last row, for example, the weight sums are at most \(3\) and \(137\), strictly below \(277\) and \(139\). This proves the theorem through \(738\).
+For every row \(n+1\le M\) and \(3M\le8n\), so \(M\le cn\). In the last row, for example, the weight sums are at most \(3\) and \(137\), strictly below \(277\) and \(139\). This proves the theorem through \(738\).
 
-The first certificate row is \((q,r)=(281,1)\). Both \(281\) and \(563\) are prime and (1) gives \([563,1498]\). The overlap with the small cases covers the transition at \(739\).
+The first certificate row is \((q,r)=(281,1)\). Both \(281\) and \(563\) are prime and (1) gives \([563,1527]\). The overlap with the small cases covers the transition at \(739\).
 
 \newpage
 \sect{4}{Verifying the certificate}
 Start at \(A=738\). For each row \((q,r)\), check \(q>137\), \(r\ge1\), primality of \(q\) and \(2q^r+1\), and the inequalities
 \[
-           2q^r\le A<\left\lfloor16q^r/3\right\rfloor .
+           2q^r\le A<\left\lfloor 2cq^r\right\rfloor .
 \]
 Then replace \(A\) by the right endpoint. By Lemma 2 this proves the claim at every previously uncovered integer through the new endpoint. There are \(3,491\) rows in the first table and \(13,966\) in the second. The last pair is \((414776383949,569)\), giving exactly \(A=B\). Integer comparisons give \(10^{6611}\le B<10^{6612}\) and the two powers of two in the theorem. This completes the proof with the finite checks described below. \stopproof
 
@@ -140,6 +140,6 @@ For each prime \(\ell\mid P\), the order of \(2\bmod\ell\) divides \(2q^r\) and 
 \refs{2}{W. Chen.}{\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint/blob/46a0a033aaa06c6cfdde90d54b02e5c3a2d116e2/effective_main/erdos287_effective_main.tex\#L3024-L3079}{An Effective Theorem for Erd\H{o}s Problem 287}, \S10, revision 46a0a03.}
 \refs{3}{Formal Conjectures.}{\href{https://github.com/google-deepmind/formal-conjectures/blob/072572e53e08a232a06d93b08999e79c6414cb0e/FormalConjectures/ErdosProblems/287.lean}{Statement of Erd\H{o}s problem 287}, revision 072572e.}
 \refs{4}{M. Tobi.}{\href{https://github.com/mmayasaurus/erdos-287-lean/blob/886342afdce863a87ff036d50fd486afb1b1985d/experiments/W1181.lean}{Erd\H{o}s problem 287, Lean window W1181}, revision 886342a.}
-\refs{5}{V. Zakiev.}{\href{https://github.com/wargoblin/erdos-287-lean/tree/v1.5.0}{Certificate, Lean sources and reproduction instructions}, v1.5.0.}
+\refs{5}{V. Zakiev.}{\href{https://github.com/wargoblin/erdos-287-lean/tree/v1.6.0}{Certificate, Lean sources and reproduction instructions}, v1.6.0.}
 \endgroup
 \end{document}

@@ -46,7 +46,8 @@ def check_pair(q, r):
         raise ValueError(f"failed size or Fermat test for {q}^{r}")
     if gcd(residue - 1, p) != 1:
         raise ValueError(f"failed order test for {q}^{r}")
-    return p, 8 * (p - 1) // 3
+    # Twice the rational lower bound on exp(1) from Real.exp_one_gt_d9.
+    return p, 27182818283 * power // 5000000000
 
 
 def check_chain(rows):

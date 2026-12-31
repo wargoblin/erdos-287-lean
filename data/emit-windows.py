@@ -5,7 +5,7 @@ the independent Lean kernel check in the generated file.
 
 With --after BITS OLD, import ThroughBITS (the standalone proof for
 the old prefix) and start from the last row of OLD. The kernel checks
-that this endpoint agrees with the imported theorem.
+that the imported theorem reaches the required starting point.
 
 With --parts DIR, write independent Lean modules for 16 rows apiece
 into a new directory. Standard output is the Lean proof joining them.
@@ -73,12 +73,22 @@ def header(namespace):
     print("set_option maxHeartbeats 8000000\nset_option maxRecDepth 16384")
 
 
-def batches(rows, lo, tree, offset=0):
+def endpoint(q, r, following=None):
+    # Retain earlier 16/3 handoffs where they already reach the next row.
+    # Always claim the full harmonic bound on the final row.
+    if following is not None:
+        p, e = following
+        if 2 * p**e <= 16 * q**r // 3:
+            return f"(16 * {q} ^ {r} / 3)"
+    return f"(27182818283 * {q} ^ {r} / 5000000000)"
+
+
+def batches(rows, lo, tree, offset=0, following=None):
     names = []
     for i in range(0, len(rows), 8):
         batch = rows[i:i+8]
         q, r = batch[-1]
-        hi = f"(16 * {q} ^ {r} / 3)"
+        hi = endpoint(q, r, rows[i+8] if i+8 < len(rows) else following)
         name = f"batch{offset + i}"
         names.append(name)
         print(f"private theorem {name} : Window {lo} {hi} := by")
@@ -96,6 +106,8 @@ def batches(rows, lo, tree, offset=0):
 
 
 def emit(rows, after=None, parts=None):
+    if not rows:
+        raise ValueError("empty certificate")
     tree = pratt(primes(isqrt(max(q for q, _ in rows))))
     if after is None:
         namespace = "LocalGap287"
@@ -106,7 +118,7 @@ def emit(rows, after=None, parts=None):
         bits, (q0, r0) = after
         namespace = f"LocalGap287.After{bits}"
         print(f"import Through{bits}")
-        lo = f"(16 * {q0} ^ {r0} / 3)"
+        lo = endpoint(q0, r0, rows[0])
         names = ["prior"]
     if parts is not None:
         parts.mkdir()
@@ -118,7 +130,8 @@ def emit(rows, after=None, parts=None):
             with (parts / f"{module}.lean").open("x") as f, redirect_stdout(f):
                 print("import JoinWindows")
                 header(namespace)
-                inner, hi = batches(rows[i:i+size], lo, tree, i)
+                following = rows[i+size] if i+size < len(rows) else None
+                inner, hi = batches(rows[i:i+size], lo, tree, i, following)
                 print(f"theorem {name} : Window {lo} {hi} := {join(inner)}")
                 print(f"#print axioms {name}\nend {namespace}")
             names.append(name)
@@ -127,14 +140,15 @@ def emit(rows, after=None, parts=None):
     if after is not None:
         print(f"private theorem prior : Window 0 {lo} := by")
         print("  intro k hk s hs ha hsum _ hmax")
-        print("  exact LocalGap287.certified k hk s hs ha hsum hmax")
+        print("  apply LocalGap287.certified k hk s hs ha hsum")
+        print("  exact hmax.trans (by decide +kernel)")
     if parts is None:
         inner, lo = batches(rows, lo, tree)
         names.extend(inner)
     print(f"theorem certified : BoundedQuestion {lo} :=\n  finish {join(names)}")
     print("#print axioms certified")
     q, r = rows[-1]
-    bits = (16 * q**r // 3).bit_length() - 1
+    bits = (27182818283 * q**r // 5000000000).bit_length() - 1
     print(f"theorem throughPower : BoundedQuestion (2 ^ {bits}) := by")
     print("  intro k hk s hs ha hsum hhi")
     print("  apply certified k hk s hs ha hsum")
@@ -161,7 +175,8 @@ if __name__ == "__main__":
         bits, path = args.after
         last = parse_row(Path(path).read_text().splitlines()[-1])
         q, r = last
-        if int(bits) != (16 * q**r // 3).bit_length() - 1:
+        if int(bits) not in {(16 * q**r // 3).bit_length() - 1,
+                             (27182818283 * q**r // 5000000000).bit_length() - 1}:
             parser.error("old endpoint does not match BITS")
         after = int(bits), last
     data = [parse_row(line) for path in args.files for line in path.read_text().splitlines()]

@@ -37,7 +37,7 @@ def covers (A B : ℕ) : List Row → Bool
   | w :: tail =>
     decide (137 < w.q ∧ 0 < w.r ∧ 2 * w.q ^ w.r ≤ A ∧
             Root w.q w.a w.f ∧ tests w.q w.a w.f = true ∧ largeCheck w.q w.r = true) &&
-      covers (16 * w.q ^ w.r / 3) B tail
+      covers (27182818283 * w.q ^ w.r / 5000000000) B tail
 
 theorem covers_sound {A B : ℕ} (rows : List Row)
     (hc : covers A B rows = true) : Window A B := by
@@ -53,7 +53,7 @@ theorem covers_sound {A B : ℕ} (rows : List Row)
     have hP := largeCheck_prime hq hqbig hroot.2.1 hr hpow
     refine Window.join ?_ (ih htail)
     intro k hk s hmono ha hsum h₁ h₂
-    exact gap_of_row hk s hmono ha hsum hq hqbig hr hP (by omega) (by omega)
+    exact gap_of_row_harmonic hk s hmono ha hsum hq hqbig hr hP (by omega) (by omega)
 
 def BoundedQuestion (B : ℕ) : Prop :=
   ∀ (k : ℕ) (hk : 2 ≤ k) (s : Fin k → ℕ),

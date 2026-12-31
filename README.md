@@ -1,13 +1,13 @@
 # A Lean certificate for a finite range of Erdős problem 287
 
-**Vasil Zakiev · Version 1.5.0 · 31 December 2026**
+**Vasil Zakiev · Version 1.6.0 · 31 December 2026**
 
 [Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
 Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If
 
 $$
-n_k\le B=\left\lfloor\frac{16\cdot414776383949^{569}}{3}\right\rfloor,
+n_k\le B=\left\lfloor5.4365636566\cdot414776383949^{569}\right\rfloor,
 $$
 
 then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{21962}$. The bound $B$ has 6,612 decimal digits.
@@ -25,16 +25,17 @@ The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write
 | [v1.2.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.2.0) | 16,953 | $2^{21295}$ | 6,411 |
 | [v1.3.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.3.0) | 17,013 | $2^{21375}$ | 6,435 |
 | [v1.4.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.4.0) | 17,455 | $2^{21959}$ | 6,611 |
-| [v1.5.0](Lean/Erdos287.lean) | 17,457 | $2^{21962}$ | 6,612 |
+| [v1.5.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.5.0) | 17,457 | $2^{21962}$ | 6,612 |
+| [v1.6.0](Lean/Erdos287.lean) | 17,457 | $2^{21962}$ | 6,612 |
 
-The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. This release integrates [the two witnesses found by OpenAI Dot](extensions/13965/README.md) into the main Lean proof. They increase the exact endpoint by a factor of about 6.249 over v1.4.0. The digit count describes a single endpoint. Some 6,612-digit integers exceed it.
+The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. The [last two witnesses](extensions/13965/README.md) came from OpenAI Dot in v1.5.0. Version 1.6.0 reuses every witness and increases the exact endpoint by **1.9356%** (rounded), from about $1.83306016\times10^{6611}$ to $1.86854029\times10^{6611}$. In Chen's harmonic argument we now use $2.7182818283<e$ in place of $8/3<e$. The digit count and the power-of-two cutoff stay the same. Some 6,612-digit integers exceed $B$.
 
 ## What remains to be proved
 
 The first maximum outside this certificate is $B+1$. The argument in [§2 of the exposition](EXPOSITION.md#2-turning-two-omissions-into-an-interval) would cover it with a prime $q>137$ and an integer $r\ge 1$ such that $2q^r+1$ is prime and
 
 $$
-2q^r+1\le B+1\le\left\lfloor16q^r/3\right\rfloor.
+2q^r+1\le B+1\le\left\lfloor5.4365636566\,q^r\right\rfloor.
 $$
 
 One more pair would only extend the finite range. A proof by this method would need an unbounded chain of overlapping or adjacent intervals, or a separate argument that handles all remaining maxima. Even infinitely many suitable pairs would leave a gap in the proof if their intervals were too far apart.
@@ -80,6 +81,6 @@ Related finite work includes [Woett's good-prime chains](https://www.erdosproble
 
 ## AI use and licence
 
-OpenAI Dot computed and checked the two witnesses added in v1.5.0. OpenAI Codex developed the argument and the earlier certificate, integrated the new rows, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
+OpenAI Dot computed and checked the two witnesses added in v1.5.0. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
 
 The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The certificate note (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).

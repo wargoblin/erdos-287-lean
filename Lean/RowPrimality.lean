@@ -1,6 +1,10 @@
-import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.NumberTheory.LucasPrimality
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Primality certificates for P = 2 q^r + 1

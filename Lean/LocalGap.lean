@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith

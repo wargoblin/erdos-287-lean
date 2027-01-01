@@ -1,16 +1,16 @@
 # A Lean certificate for a finite range of Erdős problem 287
 
-**Vasil Zakiev · Version 1.11.0 · 1 January 2027**
+**Vasil Zakiev · Version 1.12.0 · 1 January 2027**
 
 [Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
 Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If
 
 $$
-n_k\le B=\left\lfloor5.4365636566\cdot25026636689^{643}\right\rfloor,
+n_k\le B=\left\lfloor5.4365636566\cdot15124486604993^{509}\right\rfloor,
 $$
 
-then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{22213}$. The bound $B$ has 6,687 decimal digits.
+then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{22287}$. The bound $B$ has 6,710 decimal digits.
 
 The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write out the sum, the bound and the maximum gap. They cover every largest denominator up to the stated limits. The unrestricted problem remains open.
 
@@ -32,17 +32,18 @@ The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write
 | [v1.9.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.9.0) | 17,514 | $2^{22037}$ | 6,634 |
 | [v1.10.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.10.0) | 17,612 | $2^{22167}$ | 6,673 |
 | [v1.10.1](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.10.1) | 17,612 | $2^{22167}$ | 6,673 |
-| [v1.11.0](Lean/Erdos287.lean) | 17,647 | $2^{22213}$ | 6,687 |
+| [v1.11.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.11.0) | 17,647 | $2^{22213}$ | 6,687 |
+| [v1.12.0](Lean/Erdos287.lean) | 17,703 | $2^{22287}$ | 6,710 |
 
-The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. OpenAI Dot supplied [two witnesses in v1.5.0](extensions/13965/README.md). Version 1.6.0 sharpened Chen's harmonic estimate by using $2.7182818283<e$. Dot provided [25 more witnesses in v1.7.0](data/total-14155.txt#L13967-L13991), [15 in v1.8.0](data/total-14155.txt#L13992-L14006) and [17 in v1.9.0](data/total-14155.txt#L14007-L14023).
+The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. OpenAI Dot supplied [two witnesses in v1.5.0](extensions/13965/README.md). Version 1.6.0 sharpened Chen's harmonic estimate by using $2.7182818283<e$. Dot provided [25 more witnesses in v1.7.0](data/total-14211.txt#L13967-L13991), [15 in v1.8.0](data/total-14211.txt#L13992-L14006) and [17 in v1.9.0](data/total-14211.txt#L14007-L14023).
 
-Dot added [98 witnesses in v1.10.0](data/total-14155.txt#L14024-L14121). Version 1.10.1 updated Lean and mathlib to 4.37.1 without changing the tables.
+Dot added [98 witnesses in v1.10.0](data/total-14211.txt#L14024-L14121). Version 1.10.1 updated Lean and mathlib to 4.37.1 without changing the tables.
 
-In v1.11.0, [35 new witnesses from Dot](data/total-14155.txt#L14122-L14156) raise the endpoint from about $9.5550\times10^{6672}$ to $8.0933\times10^{6686}$. Some 6,687-digit integers still exceed the new endpoint.
+Dot supplied [35 more witnesses in v1.11.0](data/total-14211.txt#L14122-L14156). In v1.12.0, [56 new witnesses from Dot](data/total-14211.txt#L14157-L14212) raise the endpoint from about $8.0933\times10^{6686}$ to $1.5587\times10^{6709}$. Some 6,710-digit integers still exceed the new endpoint.
 
 ## What remains to be proved
 
-The first maximum outside this certificate is $B+1=\lfloor5.4365636566\cdot25026636689^{643}\rfloor+1$. The argument in [§2 of the exposition](EXPOSITION.md#2-turning-two-omissions-into-an-interval) would cover it with a prime $q>137$ and an integer $r\ge 1$ such that $2q^r+1$ is prime and
+The first maximum outside this certificate is $B+1=\lfloor5.4365636566\cdot15124486604993^{509}\rfloor+1$. The argument in [§2 of the exposition](EXPOSITION.md#2-turning-two-omissions-into-an-interval) would cover it with a prime $q>137$ and an integer $r\ge 1$ such that $2q^r+1$ is prime and
 
 $$
 2q^r+1\le B+1\le\left\lfloor5.4365636566\,q^r\right\rfloor.
@@ -52,7 +53,7 @@ One more pair would only extend the finite range. A proof by this method would n
 
 ## Contributing
 
-For a numerical extension, start after index 14155 in [the second table](data/total-14155.txt). Check [open pull requests](https://github.com/wargoblin/erdos-287-lean/pulls) for overlapping work. A small PR with the new rows, the base commit and a reproducible check is enough for review. See the [two-row example](extensions/13965/README.md) and [verification instructions](VERIFICATION.md). For a new argument, state which assumptions it needs and which cases remain open.
+For a numerical extension, start after index 14211 in [the second table](data/total-14211.txt). Check [open pull requests](https://github.com/wargoblin/erdos-287-lean/pulls) for overlapping work. A small PR with the new rows, the base commit and a reproducible check is enough for review. See the [two-row example](extensions/13965/README.md) and [verification instructions](VERIFICATION.md). For a new argument, state which assumptions it needs and which cases remain open.
 
 ## Reproduce the theorem
 
@@ -75,7 +76,7 @@ lake env lean Lean/Erdos287.lean
 
 1. [LocalGap](Lean/LocalGap.lean) handles $n_k\le738$ and proves that a single pair $2q^r,2q^r+1$ rules out an interval of possible maxima when $q>137$ and $2q^r+1$ are prime.
 2. [RowPrimality](Lean/RowPrimality.lean) proves the primality tests used by the certificate. [JoinWindows](Lean/JoinWindows.lean) checks that the intervals leave no gap.
-3. [1,103 blocks](Lean) contain 17,647 witnesses. [Through22213](Lean/Through22213.lean) joins them to the small cases and proves the comparison with the power of two.
+3. [1,107 blocks](Lean) contain 17,703 witnesses. [Through22287](Lean/Through22287.lean) joins them to the small cases and proves the comparison with the power of two.
 
 The [clean build workflow](.github/workflows/certificate.yml) distributes the blocks over 16 Linux jobs and checks the joined theorem in a final job.
 
@@ -87,10 +88,10 @@ The question comes from P. Erdős and R. L. Graham, *Old and New Problems and Re
 
 The prime-power construction, the threshold 137 and the use of overlapping intervals are adapted from [Wankang Chen, §10](https://github.com/Usernames686/erdos-287-asymptotic-preprint/blob/46a0a033aaa06c6cfdde90d54b02e5c3a2d116e2/effective_main/erdos287_effective_main.tex#L3024-L3079). We use a slightly shorter interval for each pair. The contribution of this package is a separately generated certificate, joined from the small cases through $B$, with a Lean proof.
 
-Related finite work includes [Woett's good-prime chains](https://www.erdosproblems.com/forum/thread/287#post-6278), [DCYYSOFT's R78](https://github.com/DCYYSOFT/sparse-egyptian-fractions/blob/2b55603e0c9db1ae0030165e6b5667b07b49442e/erdos-287/R78/Erdos287/R78.lean#L146-L202), [sloan111's arithmetic certificate](https://github.com/lefttosolve2/open-math-agents/pull/333331) and [mmayasaurus's Lean window W1676](https://github.com/mmayasaurus/erdos-287-lean/blob/45604d08eba989c38acbffb3a427b8ab0f2bcaf5/experiments/W1676.lean). The last of these has a 3,560-digit endpoint at the linked revision. None of these proofs is imported. No priority claim is intended.
+Related finite work includes [Woett's good-prime chains](https://www.erdosproblems.com/forum/thread/287#post-6278), [DCYYSOFT's R78](https://github.com/DCYYSOFT/sparse-egyptian-fractions/blob/2b55603e0c9db1ae0030165e6b5667b07b49442e/erdos-287/R78/Erdos287/R78.lean#L146-L202), [sloan111's arithmetic certificate](https://github.com/lefttosolve2/open-math-agents/pull/333331) and [mmayasaurus's Lean window W1706](https://github.com/mmayasaurus/erdos-287-lean/blob/5660d513567b9756aaf94d7b18a481d96c2b506e/experiments/W1706.lean). The last of these has a 3,566-digit endpoint at the linked revision. None of these proofs is imported. No priority claim is intended.
 
 ## AI use and licence
 
-OpenAI Dot found the last 192 witnesses, including the 35 added in v1.11.0. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
+OpenAI Dot found the last 248 witnesses, including the 56 added in v1.12.0. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
 
 The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The certificate note (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).

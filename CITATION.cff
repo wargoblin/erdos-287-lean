@@ -5,7 +5,7 @@ title: "A Lean certificate for a finite range of Erdős problem 287"
 authors:
   - family-names: "Zakiev"
     given-names: "Vasil"
-version: "1.12.0"
+version: "1.13.0"
 license: Apache-2.0
 repository-code: "https://github.com/wargoblin/erdos-287-lean"
-abstract: "A 17703-row certificate proves the gap conjecture through the 6710-digit bound floor(5.4365636566 × 15124486604993^509) on the largest denominator. The unrestricted problem remains open."
+abstract: "A 17733-row certificate proves the gap conjecture through the 6722-digit bound floor(5.4365636566 × 71921522531^619) on the largest denominator. The unrestricted problem remains open."

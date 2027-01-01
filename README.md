@@ -1,16 +1,16 @@
 # A Lean certificate for a finite range of Erdős problem 287
 
-**Vasil Zakiev · Version 1.9.0 · 31 December 2026**
+**Vasil Zakiev · Version 1.10.0 · 1 January 2027**
 
 [Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
 Suppose $1<n_1<\cdots<n_k$ are integers, $k\ge2$, and their reciprocals sum to one. If
 
 $$
-n_k\le B=\left\lfloor5.4365636566\cdot10762645280393^{509}\right\rfloor,
+n_k\le B=\left\lfloor5.4365636566\cdot12839146696403^{509}\right\rfloor,
 $$
 
-then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{22037}$. The bound $B$ has 6,634 decimal digits.
+then some consecutive gap $n_{i+1}-n_i$ is at least three. In particular, a counterexample to [Erdős problem 287](https://www.erdosproblems.com/287) would have to satisfy $n_k>B>2^{22167}$. The bound $B$ has 6,673 decimal digits.
 
 The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write out the sum, the bound and the maximum gap. They cover every largest denominator up to the stated limits. The unrestricted problem remains open.
 
@@ -29,9 +29,12 @@ The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write
 | [v1.6.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.6.0) | 17,457 | $2^{21962}$ | 6,612 |
 | [v1.7.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.7.0) | 17,482 | $2^{21995}$ | 6,622 |
 | [v1.8.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.8.0) | 17,497 | $2^{22015}$ | 6,628 |
-| [v1.9.0](Lean/Erdos287.lean) | 17,514 | $2^{22037}$ | 6,634 |
+| [v1.9.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.9.0) | 17,514 | $2^{22037}$ | 6,634 |
+| [v1.10.0](Lean/Erdos287.lean) | 17,612 | $2^{22167}$ | 6,673 |
 
-The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. OpenAI Dot supplied [two witnesses in v1.5.0](extensions/13965/README.md). Version 1.6.0 sharpened Chen's harmonic estimate by using $2.7182818283<e$. Dot provided [25 more witnesses in v1.7.0](data/total-14022.txt#L13967-L13991), [15 in v1.8.0](data/total-14022.txt#L13992-L14006) and [17 in v1.9.0](data/total-14022.txt#L14007-L14023). The exact endpoint is now about 5.82 million times the v1.8.0 endpoint. It is approximately $9.59641782\times10^{6633}$. Some 6,634-digit integers exceed it.
+The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. OpenAI Dot supplied [two witnesses in v1.5.0](extensions/13965/README.md). Version 1.6.0 sharpened Chen's harmonic estimate by using $2.7182818283<e$. Dot provided [25 more witnesses in v1.7.0](data/total-14120.txt#L13967-L13991), [15 in v1.8.0](data/total-14120.txt#L13992-L14006) and [17 in v1.9.0](data/total-14120.txt#L14007-L14023).
+
+In v1.10.0, [98 new witnesses from Dot](data/total-14120.txt#L14024-L14121) raise the exact endpoint from about $9.5964\times10^{6633}$ to $9.5550\times10^{6672}$. Some 6,673-digit integers still exceed the new endpoint.
 
 ## What remains to be proved
 
@@ -45,7 +48,7 @@ One more pair would only extend the finite range. A proof by this method would n
 
 ## Contributing
 
-For a numerical extension, start after index 14022 in [the second table](data/total-14022.txt). Check [open pull requests](https://github.com/wargoblin/erdos-287-lean/pulls) for overlapping work. A small PR with the new rows, the base commit and a reproducible check is enough for review. See the [two-row example](extensions/13965/README.md) and [verification instructions](VERIFICATION.md). For a new argument, state which assumptions it needs and which cases remain open.
+For a numerical extension, start after index 14120 in [the second table](data/total-14120.txt). Check [open pull requests](https://github.com/wargoblin/erdos-287-lean/pulls) for overlapping work. A small PR with the new rows, the base commit and a reproducible check is enough for review. See the [two-row example](extensions/13965/README.md) and [verification instructions](VERIFICATION.md). For a new argument, state which assumptions it needs and which cases remain open.
 
 ## Reproduce the theorem
 
@@ -68,7 +71,7 @@ lake env lean Lean/Erdos287.lean
 
 1. [LocalGap](Lean/LocalGap.lean) handles $n_k\le738$ and proves that a single pair $2q^r,2q^r+1$ rules out an interval of possible maxima when $q>137$ and $2q^r+1$ are prime.
 2. [RowPrimality](Lean/RowPrimality.lean) proves the primality tests used by the certificate. [JoinWindows](Lean/JoinWindows.lean) checks that the intervals leave no gap.
-3. [1,095 blocks](Lean) contain 17,514 witnesses. [Through22037](Lean/Through22037.lean) joins them to the small cases and proves the comparison with the power of two.
+3. [1,101 blocks](Lean) contain 17,612 witnesses. [Through22167](Lean/Through22167.lean) joins them to the small cases and proves the comparison with the power of two.
 
 The [clean build workflow](.github/workflows/certificate.yml) distributes the blocks over 16 Linux jobs and checks the joined theorem in a final job.
 
@@ -80,10 +83,10 @@ The question comes from P. Erdős and R. L. Graham, *Old and New Problems and Re
 
 The prime-power construction, the threshold 137 and the use of overlapping intervals are adapted from [Wankang Chen, §10](https://github.com/Usernames686/erdos-287-asymptotic-preprint/blob/46a0a033aaa06c6cfdde90d54b02e5c3a2d116e2/effective_main/erdos287_effective_main.tex#L3024-L3079). We use a slightly shorter interval for each pair. The contribution of this package is a separately generated certificate, joined from the small cases through $B$, with a Lean proof.
 
-Related finite work includes [Woett's good-prime chains](https://www.erdosproblems.com/forum/thread/287#post-6278), [DCYYSOFT's R78](https://github.com/DCYYSOFT/sparse-egyptian-fractions/blob/2b55603e0c9db1ae0030165e6b5667b07b49442e/erdos-287/R78/Erdos287/R78.lean#L146-L202), [sloan111's arithmetic certificate](https://github.com/lefttosolve2/open-math-agents/pull/333331) and [mmayasaurus's Lean window W1181](https://github.com/mmayasaurus/erdos-287-lean/blob/886342afdce863a87ff036d50fd486afb1b1985d/experiments/W1181.lean). The last of these has a 3,471-digit endpoint at the linked revision. None of these proofs is imported. No priority claim is intended.
+Related finite work includes [Woett's good-prime chains](https://www.erdosproblems.com/forum/thread/287#post-6278), [DCYYSOFT's R78](https://github.com/DCYYSOFT/sparse-egyptian-fractions/blob/2b55603e0c9db1ae0030165e6b5667b07b49442e/erdos-287/R78/Erdos287/R78.lean#L146-L202), [sloan111's arithmetic certificate](https://github.com/lefttosolve2/open-math-agents/pull/333331) and [mmayasaurus's Lean window W1630](https://github.com/mmayasaurus/erdos-287-lean/blob/6c106c9c7bf979eb73d71ecb12ad4d9e0107af2a/experiments/W1630.lean). The last of these has a 3,552-digit endpoint at the linked revision. None of these proofs is imported. No priority claim is intended.
 
 ## AI use and licence
 
-OpenAI Dot found the last 59 witnesses, including the 17 in this release. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
+OpenAI Dot found the last 157 witnesses, including the 98 in this release. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
 
 The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The certificate note (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).

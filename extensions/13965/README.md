@@ -25,7 +25,7 @@ It has 6,612 decimal digits, is about 6.24897 times the v1.4.0 endpoint, and exc
 
 [ExtensionWindow13965.lean](ExtensionWindow13965.lean) is the source that was **actually checked by the Lean kernel**. It proves the new `Window B0 B2`, the implication `BoundedQuestion B0 → BoundedQuestion B2`, and the corresponding power-of-two implication. The published v1.4.0 theorem supplies the prior bounded statement; the fresh run did not rebuild the 17,455-row prefix. The new file uses the original project's `LocalGap`, `RowPrimality`, and `JoinWindows` without changes, with the two witness trees and `decide +kernel`.
 
-With the pinned [Lean 4.33.1](../../lean-toolchain) and [Mathlib revision](../../lake-manifest.json), prepare the selective cache as described in the [main README](../../README.md#reproduce-the-theorem), then from the repository root:
+The archived run used [Lean 4.33.1](https://github.com/wargoblin/erdos-287-lean/blob/v1.5.0/lean-toolchain) and the [mathlib revision pinned in v1.5.0](https://github.com/wargoblin/erdos-287-lean/blob/v1.5.0/lake-manifest.json). To reproduce it, check out v1.5.0, prepare the selective cache as described in [that version’s README](https://github.com/wargoblin/erdos-287-lean/blob/v1.5.0/README.md#reproduce-the-theorem) and run these commands from its root.
 
 ```sh
 export LEAN_NUM_THREADS=1

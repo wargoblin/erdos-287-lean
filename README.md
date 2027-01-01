@@ -1,6 +1,6 @@
 # A Lean certificate for a finite range of Erdős problem 287
 
-**Vasil Zakiev · Version 1.10.0 · 1 January 2027**
+**Vasil Zakiev · Version 1.10.1 · 1 January 2027**
 
 [Certificate note (PDF)](finite.pdf) · [LaTeX source](finite.tex) · [Formal statements](Lean/Erdos287.lean)
 
@@ -30,11 +30,14 @@ The Lean statements [`finite287Exact` and `finite287`](Lean/Erdos287.lean) write
 | [v1.7.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.7.0) | 17,482 | $2^{21995}$ | 6,622 |
 | [v1.8.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.8.0) | 17,497 | $2^{22015}$ | 6,628 |
 | [v1.9.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.9.0) | 17,514 | $2^{22037}$ | 6,634 |
-| [v1.10.0](Lean/Erdos287.lean) | 17,612 | $2^{22167}$ | 6,673 |
+| [v1.10.0](https://github.com/wargoblin/erdos-287-lean/releases/tag/v1.10.0) | 17,612 | $2^{22167}$ | 6,673 |
+| [v1.10.1](Lean/Erdos287.lean) | 17,612 | $2^{22167}$ | 6,673 |
 
 The [original preprint](https://hexagonmath.org/2612.10577v1) describes the first row. OpenAI Dot supplied [two witnesses in v1.5.0](extensions/13965/README.md). Version 1.6.0 sharpened Chen's harmonic estimate by using $2.7182818283<e$. Dot provided [25 more witnesses in v1.7.0](data/total-14120.txt#L13967-L13991), [15 in v1.8.0](data/total-14120.txt#L13992-L14006) and [17 in v1.9.0](data/total-14120.txt#L14007-L14023).
 
-In v1.10.0, [98 new witnesses from Dot](data/total-14120.txt#L14024-L14121) raise the exact endpoint from about $9.5964\times10^{6633}$ to $9.5550\times10^{6672}$. Some 6,673-digit integers still exceed the new endpoint.
+In v1.10.0, [98 new witnesses from Dot](data/total-14120.txt#L14024-L14121) raised the exact endpoint from about $9.5964\times10^{6633}$ to $9.5550\times10^{6672}$. Some 6,673-digit integers still exceed the new endpoint.
+
+Version 1.10.1 updates Lean and mathlib to 4.37.1. The witness tables and the bound are unchanged from v1.10.0.
 
 ## What remains to be proved
 
@@ -65,7 +68,7 @@ lake build
 lake env lean Lean/Erdos287.lean
 ```
 
-[Lean 4.33.1](lean-toolchain) and [mathlib](lake-manifest.json) are pinned. The cache command downloads dependencies. The single-thread setting limits peak memory on large blocks. The local certificate still has to be checked. For both headline theorems the expected axiom list is `[propext, Classical.choice, Quot.sound]`.
+[Lean 4.37.1](lean-toolchain) and [mathlib 4.37.1](lake-manifest.json) are pinned. The cache command downloads dependencies. The single-thread setting limits peak memory on large blocks. The local certificate still has to be checked. For both headline theorems the expected axiom list is `[propext, Classical.choice, Quot.sound]`.
 
 ## How the proof fits together
 
@@ -87,6 +90,6 @@ Related finite work includes [Woett's good-prime chains](https://www.erdosproble
 
 ## AI use and licence
 
-OpenAI Dot found the last 157 witnesses, including the 98 in this release. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
+OpenAI Dot found the last 157 witnesses, including the 98 added in v1.10.0. OpenAI Codex developed the argument and the earlier certificate, integrated the rows, formalized the improved harmonic estimate, ran the checks and drafted the manuscript. Internal AI review, Lean kernel checking and the arithmetic replay have different scopes. There has been no external peer review. The certificate establishes only this finite statement.
 
 The code, data and technical documentation are distributed under the [Apache License 2.0](LICENSE). The certificate note (`finite.tex` and `finite.pdf`) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](NOTICE) and [citation metadata](CITATION.cff).
